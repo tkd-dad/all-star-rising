@@ -7,6 +7,8 @@ R=pathlib.Path(__file__).resolve().parent;A=R/'app';D=R/'dist'
 CSP=("default-src 'none'; script-src {script}; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; "
      "connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
 def script_src(page):
+    tags=re.findall(r'<script\b([^>]*)>',page,re.I)
+    if any(a.strip() for a in tags):sys.exit('build: write the script as a bare <script>, no attributes (SEC-08: it runs by hash)')
     s=re.findall(r'<script>(.*?)</script>',page,re.S|re.I)
     if len(s)>1:sys.exit('build: the page may have only one inline <script> (SEC-08)')
     if re.search(r'<script\b[^>]*\bsrc=',page,re.I):sys.exit('build: no <script src> (SEC-08)')
