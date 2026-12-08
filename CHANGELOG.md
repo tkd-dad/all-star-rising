@@ -17,3 +17,6 @@ Title: <big updates only: the headline>
 
 The PR check fails without an entry for the PR's number (REL-01). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
+
+## 1 · 2026-12-08 · silent
+- Repo setup copied from shark-chase: build + test + deploy workflow, checks, decision ledger, security checklist, CLAUDE.md. The app is a "Coming soon" page.
