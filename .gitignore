@@ -1,0 +1,9 @@
+# generated
+dist/
+tests/out/
+__pycache__/
+*.zip
+.DS_Store
+# Real people's data and anything that contains it. Never commit or publish (TECH-09).
+private/
+node_modules/
